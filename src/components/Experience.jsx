@@ -5,7 +5,7 @@ const experiences = [
   {
     title: 'MCP Guard — Security Infrastructure for AI Agents',
     type: 'Project',
-    period: '2024 – Present',
+    period: '2026 – Present',
     description:
       'Designed and built a security-hardened platform for AI agent interactions using the Model Context Protocol. Implemented tool poisoning detection, command injection prevention, delegation verification, and evidence-based risk scoring.',
     tags: ['MCP', 'AI Security', 'Python', 'FastAPI', 'AWS'],
@@ -13,7 +13,7 @@ const experiences = [
   {
     title: 'Meta PyTorch OpenEnv Hackathon × Scaler School of Technology',
     type: 'Hackathon',
-    period: '2024',
+    period: '2026',
     description:
       'Participated in the OpenEnv hackathon focused on building OpenEnv-compatible reinforcement learning environments. Developed InboxZeroEnv — an RL environment for email triage agent training and evaluation.',
     tags: ['Reinforcement Learning', 'OpenEnv', 'PyTorch'],
@@ -21,7 +21,7 @@ const experiences = [
   {
     title: 'AWS Hackathon — Cloud & AI Integration',
     type: 'Hackathon',
-    period: '2024',
+    period: '2026',
     description:
       'Participated in AWS-focused hackathon activities, working on cloud-integrated AI infrastructure and exploring AWS services for scalable deployment of AI-driven applications.',
     tags: ['AWS', 'Cloud', 'AI Infrastructure'],
@@ -29,7 +29,7 @@ const experiences = [
   {
     title: 'Full-Stack Systems & Open-Source Engineering',
     type: 'Engineering',
-    period: '2023 – Present',
+    period: '2025 – 2026',
     description:
       'Architected and delivered production-grade systems including a Smart Complaint Resolution platform with automated SLA escalation, reinforcement learning environments for LLM teaching (SocraticRL), and secure RESTful services with role-based access control.',
     tags: ['React', 'Node.js', 'FastAPI', 'MongoDB', 'Reinforcement Learning'],
