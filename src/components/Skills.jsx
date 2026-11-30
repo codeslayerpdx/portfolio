@@ -1,67 +1,173 @@
 import { motion } from 'framer-motion';
-import { Layers } from 'lucide-react';
+import {
+  SiPython, SiJavascript, SiGo, SiHtml5, SiCss,
+  SiReact, SiVite, SiTailwindcss,
+  SiFastapi, SiNodedotjs, SiExpress,
+  SiNumpy, SiPandas, SiScikitlearn,
+  SiLangchain,
+  SiMongodb, SiSqlite,
+  SiGit, SiGithub, SiDocker, SiVercel,
+} from 'react-icons/si';
+import { Database, Cloud, BrainCircuit, Shield, Server, Code2, Wrench, LayoutDashboard } from 'lucide-react';
+
+const categories = [
+  {
+    title: 'Languages',
+    icon: <Code2 size={18} />,
+    skills: [
+      { name: 'Python', icon: <SiPython /> },
+      { name: 'JavaScript', icon: <SiJavascript /> },
+      { name: 'Go', icon: <SiGo /> },
+      { name: 'SQL', icon: <Database size={14} /> },
+      { name: 'HTML', icon: <SiHtml5 /> },
+      { name: 'CSS', icon: <SiCss /> },
+    ],
+  },
+  {
+    title: 'Frontend',
+    icon: <LayoutDashboard size={18} />,
+    skills: [
+      { name: 'React.js', icon: <SiReact /> },
+      { name: 'Vite', icon: <SiVite /> },
+      { name: 'Tailwind CSS', icon: <SiTailwindcss /> },
+      { name: 'Responsive UI', icon: null },
+      { name: 'Framer Motion', icon: null },
+    ],
+  },
+  {
+    title: 'Backend',
+    icon: <Server size={18} />,
+    skills: [
+      { name: 'FastAPI', icon: <SiFastapi /> },
+      { name: 'Node.js', icon: <SiNodedotjs /> },
+      { name: 'Express.js', icon: <SiExpress /> },
+      { name: 'REST APIs', icon: null },
+      { name: 'JWT Auth', icon: null },
+      { name: 'MVC Architecture', icon: null },
+    ],
+  },
+  {
+    title: 'AI / ML',
+    icon: <BrainCircuit size={18} />,
+    skills: [
+      { name: 'Supervised Learning', icon: null },
+      { name: 'Classification', icon: null },
+      { name: 'Regression', icon: null },
+      { name: 'SVM / KNN / Trees', icon: null },
+      { name: 'NumPy', icon: <SiNumpy /> },
+      { name: 'Pandas', icon: <SiPandas /> },
+      { name: 'Scikit-learn', icon: <SiScikitlearn /> },
+      { name: 'PCA / SVD', icon: null },
+    ],
+  },
+  {
+    title: 'Gen AI & Agents',
+    icon: <Shield size={18} />,
+    skills: [
+      { name: 'MCP', icon: null },
+      { name: 'A2A Concepts', icon: null },
+      { name: 'RAG', icon: null },
+      { name: 'LangChain', icon: <SiLangchain /> },
+      { name: 'ChromaDB', icon: null },
+      { name: 'AI Agents', icon: null },
+      { name: 'Tool Integration', icon: null },
+      { name: 'Agent Security', icon: null },
+    ],
+  },
+  {
+    title: 'Databases',
+    icon: <Database size={18} />,
+    skills: [
+      { name: 'MongoDB', icon: <SiMongodb /> },
+      { name: 'SQLite', icon: <SiSqlite /> },
+      { name: 'SQLAlchemy', icon: null },
+      { name: 'Database Design', icon: null },
+    ],
+  },
+  {
+    title: 'Tools & Infra',
+    icon: <Wrench size={18} />,
+    skills: [
+      { name: 'Git', icon: <SiGit /> },
+      { name: 'GitHub', icon: <SiGithub /> },
+      { name: 'Docker', icon: <SiDocker /> },
+      { name: 'AWS', icon: <Cloud size={14} /> },
+      { name: 'Vercel', icon: <SiVercel /> },
+      { name: 'Render', icon: null },
+    ],
+  },
+];
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+};
 
 export default function Skills() {
-  const categories = [
-    {
-      title: "Frontend",
-      skills: ["React", "JavaScript (ES6+)", "Tailwind CSS", "HTML5/CSS3", "Framer Motion", "Vite"]
-    },
-    {
-      title: "Backend",
-      skills: ["Node.js", "Express.js", "Python", "FastAPI", "RESTful APIs", "JWT Auth"]
-    },
-    {
-      title: "Database & Tools",
-      skills: ["MongoDB", "Mongoose", "PostgreSQL", "Git & GitHub", "Postman", "Docker"]
-    }
-  ];
-
   return (
-    <section id="skills" className="py-24 relative bg-slate-900/20 border-y border-slate-800/30">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+    <section
+      id="skills"
+      className="section-spacing relative border-y border-slate-800/30 bg-slate-900/10"
+    >
+      <div className="section-container">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16 flex flex-col items-center text-center"
+          className="mb-14 text-center"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <Layers className="text-brand-500 w-6 h-6" />
-            <h2 className="text-3xl md:text-4xl font-bold">Technical Arsenal</h2>
-          </div>
-          <div className="h-1 w-20 bg-gradient-to-r from-brand-500 to-purple-500 rounded-full mb-4" />
-          <p className="text-slate-400 max-w-2xl">Technologies I use to build robust and scalable applications.</p>
+          <p className="text-brand-400 text-sm font-semibold tracking-wide uppercase mb-2">
+            Skills
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white">
+            Technical Stack
+          </h2>
+          <p className="text-slate-500 mt-3 max-w-lg mx-auto text-sm">
+            Technologies and tools I use to build production-quality software.
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {categories.map((category, idx) => (
-            <motion.div 
+        {/* Categories Grid */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+        >
+          {categories.map((cat, idx) => (
+            <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass-card p-8 rounded-3xl group hover:border-brand-500/40 transition-colors"
+              variants={item}
+              className="p-5 rounded-xl border border-slate-800/60 bg-slate-900/30 hover:border-slate-700/80 transition-colors group"
             >
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center justify-between">
-                {category.title}
-                <span className="w-8 h-1 bg-slate-800 rounded-full group-hover:bg-brand-500/50 transition-colors" />
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill, sIdx) => (
-                  <span 
-                    key={sIdx} 
-                    className="px-4 py-2 text-sm font-medium rounded-lg bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-brand-500 hover:text-brand-300 hover:bg-brand-950/30 transition-all cursor-default"
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="text-brand-400">{cat.icon}</span>
+                <h3 className="text-white font-semibold text-sm">{cat.title}</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {cat.skills.map((skill, sIdx) => (
+                  <span
+                    key={sIdx}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-slate-800/60 text-slate-300 border border-slate-700/40 hover:border-brand-500/40 hover:text-brand-300 transition-colors cursor-default"
                   >
-                    {skill}
+                    {skill.icon && (
+                      <span className="text-[11px] opacity-70">{skill.icon}</span>
+                    )}
+                    {skill.name}
                   </span>
                 ))}
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

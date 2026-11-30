@@ -1,64 +1,78 @@
 import { motion } from 'framer-motion';
-import { Mail } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { Mail, ArrowUpRight } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+
+const socials = [
+  {
+    icon: <FaGithub className="w-5 h-5" />,
+    label: 'GitHub',
+    href: 'https://github.com/codeslayerpdx',
+    handle: 'codeslayerpdx',
+  },
+  {
+    icon: <FaLinkedin className="w-5 h-5" />,
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/in/priyanshu-dwivedi',
+    handle: 'priyanshu-dwivedi',
+  },
+  {
+    icon: <Mail className="w-5 h-5" />,
+    label: 'Email',
+    href: 'mailto:pdxdwivedi2005@gmail.com',
+    handle: 'pdxdwivedi2005',
+  },
+];
 
 export default function Contact() {
-  const socials = [
-    { icon: <FaGithub className="w-6 h-6" />, label: "GitHub", href: "https://github.com/codeslayerpdx" },
-    { icon: <FaLinkedin className="w-6 h-6" />, label: "LinkedIn", href: "#" },
-    { icon: <FaTwitter className="w-6 h-6" />, label: "Twitter", href: "#" },
-    { icon: <Mail className="w-6 h-6" />, label: "Email", href: "mailto:priyanshu@example.com" }
-  ];
-
   return (
-    <section id="contact" className="py-24 relative bg-slate-900/20 border-t border-slate-800/30">
-      <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+    <section id="contact" className="section-spacing relative">
+      <div className="section-container max-w-3xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12"
+          className="mb-10"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6">Let's Connect</h2>
-          <p className="text-xl text-slate-400">
-            I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+          <p className="text-brand-400 text-sm font-semibold tracking-wide uppercase mb-2">
+            Contact
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            Let's Connect
+          </h2>
+          <p className="text-slate-400 max-w-lg mx-auto leading-relaxed">
+            I'm open to new opportunities, collaborations, and conversations about AI engineering, backend systems, or interesting technical problems.
           </p>
         </motion.div>
 
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-6"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="flex flex-col sm:flex-row justify-center gap-4"
         >
           {socials.map((social, idx) => (
-            <a 
-              key={idx} 
+            <a
+              key={idx}
               href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 px-8 py-4 rounded-full glass-card hover:bg-brand-500/10 hover:border-brand-500/50 hover:text-brand-400 text-slate-300 transition-all shadow-[0_0_15px_rgba(0,0,0,0.2)] hover:shadow-[0_0_20px_rgba(99,102,241,0.2)] group"
+              target={social.label !== 'Email' ? '_blank' : undefined}
+              rel={social.label !== 'Email' ? 'noopener noreferrer' : undefined}
+              className="group flex items-center gap-3 px-6 py-4 rounded-xl border border-slate-800/60 bg-slate-900/30 hover:border-brand-500/30 hover:bg-brand-500/5 transition-all"
             >
-              <span className="group-hover:scale-110 transition-transform text-white group-hover:text-brand-400">
+              <span className="text-slate-400 group-hover:text-brand-400 transition-colors">
                 {social.icon}
               </span>
-              <span className="font-medium">{social.label}</span>
+              <div className="text-left">
+                <p className="text-xs text-slate-500 font-medium">{social.label}</p>
+                <p className="text-sm text-slate-200 font-semibold">{social.handle}</p>
+              </div>
+              <ArrowUpRight
+                size={14}
+                className="ml-auto text-slate-700 group-hover:text-brand-400 transition-colors"
+              />
             </a>
           ))}
-        </motion.div>
-        
-        <motion.div
-           initial={{ opacity: 0 }}
-           whileInView={{ opacity: 1 }}
-           viewport={{ once: true }}
-           transition={{ duration: 0.5, delay: 0.4 }}
-           className="mt-16"
-        >
-            <a href="mailto:hello@example.com" className="inline-block border border-brand-500/30 text-brand-300 px-8 py-4 rounded-xl hover:bg-brand-500/10 transition-colors font-semibold">
-                Say Hello
-            </a>
         </motion.div>
       </div>
     </section>
